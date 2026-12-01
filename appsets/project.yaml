@@ -18,3 +18,9 @@ spec:
   namespaceResourceWhitelist:
     - group: "*"
       kind: "*"
+  roles:
+    - name: readonly
+      description: Solo lectura para la PoC
+      policies:
+        - p, proj:poc:readonly, applications, get, poc/*, allow
+      groups: []
