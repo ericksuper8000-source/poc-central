@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: poc-prune-test
-  namespace: poc
-data:
-  prueba: "prune de ArgoCD"
