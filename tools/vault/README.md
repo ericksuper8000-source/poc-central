@@ -6,7 +6,7 @@ Guía de la integración del Objetivo 11. Vault corre en **modo dev** (sin persi
 
 - Vault chart `hashicorp/vault` **0.35.0** → Vault **2.2.2**
 - ESO chart `external-secrets/external-secrets` **2.15.0** → ESO **v2.15.0**
-- Chart `micro` **0.1.2** con bloque `externalSecrets`
+- Chart `micro` **0.1.3** con bloque `externalSecrets`
 
 ## 1. Instalar Vault
 
