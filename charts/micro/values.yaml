@@ -1,0 +1,63 @@
+# Contrato del chart "micro".
+# Cada micro llena estos valores en su repo -ops (cr/uat/1/values.yaml).
+
+name: micro                     # nombre de los recursos (Deployment, Service, ...)
+image: ghcr.io/usuario/micro:v1 # el CI reemplaza solo esta línea
+appVersion: ""                  # opcional; vacío = se toma el tag de la imagen
+containerName: app
+replicaCount: 3
+containerPort: 8080
+
+service:
+  port: 80
+  annotations: {}               # por ejemplo el link de DNS para ArgoCD
+
+env: []                         # variables explícitas (name/value o valueFrom)
+envFromSecrets: []              # nombres de Secrets, nunca valores
+
+probes:
+  path:
+    startup: /health/live
+    readiness: /health/ready
+    liveness: /health/live
+  periodSeconds: 5
+  livenessPeriodSeconds: 10
+  failureThreshold: 3
+
+strategy:
+  maxUnavailable: 0
+  maxSurge: 1
+minReadySeconds: 5
+terminationGracePeriodSeconds: 30
+preStopSleepSeconds: 5
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+
+hpa:
+  enabled: false
+  min: 3
+  max: 6
+  cpu: 70
+
+pdb:
+  enabled: true
+  minAvailable: 2
+
+ingress:
+  enabled: false
+  className: webapprouting.kubernetes.azure.com
+  host: poc.local
+  path: /
+  pathType: Prefix
