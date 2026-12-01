@@ -15,6 +15,16 @@ service:
 env: []                         # variables explícitas (name/value o valueFrom)
 envFromSecrets: []              # nombres de Secrets, nunca valores
 
+externalSecrets:                # integración con External Secrets Operator + Vault
+  enabled: false
+  serviceAccount: eso-vault
+  secretStore: vault-poc
+  vaultServer: http://vault.vault.svc.cluster.local:8200
+  vaultRole: eso-poc
+  refreshInterval: 1h
+  targetSecret: ""              # por ejemplo poc-db
+  remoteKey: ""                 # por ejemplo global/postgres-poc
+
 probes:
   # Solo para pruebas de caos: en produccion debe quedar true.
   readinessEnabled: true
