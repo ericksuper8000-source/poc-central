@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: poc-tools
+  namespace: argocd
+spec:
+  project: poc
+  source:
+    repoURL: https://github.com/ericksuper8000-source/poc-central.git
+    targetRevision: main
+    path: tools/postgres
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: poc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,51 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: poc-uat1
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    # Un generador por repo -ops: lee su cr/uat/1/params.yaml
+    - git:
+        repoURL: https://github.com/ericksuper8000-source/poc-backend-ops.git
+        revision: main
+        files:
+          - path: cr/uat/1/params.yaml
+    - git:
+        repoURL: https://github.com/ericksuper8000-source/poc-frontend-ops.git
+        revision: main
+        files:
+          - path: cr/uat/1/params.yaml
+  template:
+    metadata:
+      name: "{{.name}}"
+      labels:
+        app.kubernetes.io/part-of: poc
+      annotations:
+        argocd.argoproj.io/application-set-name: poc-uat1
+    spec:
+      project: "{{.project}}"
+      sources:
+        # Fuente 1: chart central
+        - repoURL: https://github.com/ericksuper8000-source/poc-central.git
+          targetRevision: main
+          path: charts/micro
+          helm:
+            valueFiles:
+              - $ops/cr/uat/1/values.yaml
+        # Fuente 2: values del micro (repo -ops)
+        - repoURL: "{{.opsRepo}}"
+          targetRevision: main
+          ref: ops
+      destination:
+        server: "{{.server}}"
+        namespace: "{{.namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

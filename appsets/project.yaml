@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: poc
+  namespace: argocd
+spec:
+  description: PoC Onboarding DevSecOps - solo repos y namespace del proyecto
+  sourceRepos:
+    - https://github.com/ericksuper8000-source/poc-central.git
+    - https://github.com/ericksuper8000-source/poc-backend-ops.git
+    - https://github.com/ericksuper8000-source/poc-frontend-ops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: poc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
