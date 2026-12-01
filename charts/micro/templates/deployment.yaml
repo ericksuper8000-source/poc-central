@@ -51,12 +51,14 @@ spec:
               port: http
             periodSeconds: 2
             failureThreshold: 30
+          {{- if .Values.probes.readinessEnabled }}
           readinessProbe:
             httpGet:
               path: {{ .Values.probes.path.readiness }}
               port: http
             periodSeconds: {{ .Values.probes.periodSeconds }}
             failureThreshold: {{ .Values.probes.failureThreshold }}
+          {{- end }}
           livenessProbe:
             httpGet:
               path: {{ .Values.probes.path.liveness }}

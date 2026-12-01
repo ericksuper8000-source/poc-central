@@ -16,6 +16,8 @@ env: []                         # variables explícitas (name/value o valueFrom)
 envFromSecrets: []              # nombres de Secrets, nunca valores
 
 probes:
+  # Solo para pruebas de caos: en produccion debe quedar true.
+  readinessEnabled: true
   path:
     startup: /health/live
     readiness: /health/ready
