@@ -1,0 +1,12 @@
+# Valores de Vault en modo dev para la PoC.
+# El token root NO se guarda aquí: se genera en el install y se guarda
+# en el Secret vault-dev-root-token del namespace vault.
+server:
+  dev:
+    enabled: true
+  service:
+    type: ClusterIP
+injector:
+  enabled: false
+ui:
+  enabled: true
